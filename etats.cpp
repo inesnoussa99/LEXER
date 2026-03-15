@@ -1,29 +1,3 @@
-/* etats.cpp
- *
- * Implementations of all 10 LALR(1) states.
- * All EtatN classes are fully defined here, so `new EtatX()` is legal.
- *
- * LALR(1) parse table (after conflict resolution):
- *
- *  State | val  |  +   |  *   |  (   |  )    |  $     | GOTO(E)
- *  ------+------+------+------+------+-------+--------+--------
- *    0   |  d3  |      |      |  d2  |       |        |   1
- *    1   |      |  d4  |  d5  |      |       | accept |
- *    2   |  d3  |      |      |  d2  |       |        |   6
- *    3   |  r5  |  r5  |  r5  |      |  r5   |  r5    |
- *    4   |  d3  |      |      |  d2  |       |        |   7
- *    5   |  d3  |      |      |  d2  |       |        |   8
- *    6   |      |  d4  |  d5  |      |  d9   |        |
- *    7   |      |  r2  |  d5  |      |  r2   |  r2    |
- *    8   |      |  r3  |  r3  |      |  r3   |  r3    |
- *    9   |      |  r4  |  r4  |      |  r4   |  r4    |
- *
- * Conflict resolution:
- *   State 7, +  : d4 vs r2  -> r2  (left-associativity of +)
- *   State 7, *  : d5 vs r2  -> d5  (* has higher priority than +)
- *   State 8, +  : d4 vs r3  -> r3  (* has higher priority than +)
- *   State 8, *  : d5 vs r3  -> r3  (left-associativity of *)
- */
 
 #include "etats.h"
 #include "parseur.h"

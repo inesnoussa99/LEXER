@@ -2,7 +2,6 @@
 #include "etat.h"
 #include "symbole.h"
 
-// Forward declarations (needed so parseur.h can reference these)
 class Parseur;
 
 /* All 10 concrete LALR(1) states — implementations in etats.cpp */

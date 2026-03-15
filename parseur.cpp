@@ -27,24 +27,19 @@ int Parseur::run() {
     throw std::runtime_error("Erreur syntaxique");
 }
 
-// ── shift ────────────────────────────────────────────────────────────────────
-// Consume the current token, push its semantic value, transition to next state.
+
 void Parseur::shift(Etat* next, int val) {
-    lexer->Avancer();        // consume token
+    lexer->Avancer();       
     pileEtats.push(next);
     pileValeurs.push(val);
 }
 
-// ── gotoE ────────────────────────────────────────────────────────────────────
-// Called by retourE() implementations after a reduction.
-// Pushes only the state; parseur::reduce() pushes the semantic value afterwards.
+
 void Parseur::gotoE(Etat* next) {
     pileEtats.push(next);
 }
 
-// ── reduce ───────────────────────────────────────────────────────────────────
-// Pop the RHS of the production from both stacks, compute semantic value,
-// ask the new top state to perform GOTO(E), then push the value.
+
 void Parseur::reduce(int rule) {
     int val = 0;
 
@@ -86,10 +81,9 @@ void Parseur::reduce(int rule) {
     // GOTO(E): the current top state determines the destination
     topEtat()->retourE(this);   // pushes the goto state (no value)
     pileValeurs.push(val);      // push the computed semantic value
-    // Note: no lexer->Avancer() — we do NOT consume input on a reduction
+   
 }
 
-// ── accepter ─────────────────────────────────────────────────────────────────
 void Parseur::accepter() {
     accepted = true;
     // The final value is on top of the value stack (below the initial dummy)
@@ -98,13 +92,12 @@ void Parseur::accepter() {
     result = pileValeurs.top();
 }
 
-// ── erreur ───────────────────────────────────────────────────────────────────
+
 void Parseur::erreur() {
     errorOccurred = true;
     std::cerr << "Erreur syntaxique : symbole inattendu." << std::endl;
 }
 
-// ── topEtat ──────────────────────────────────────────────────────────────────
 Etat* Parseur::topEtat() {
     return pileEtats.top();
 }

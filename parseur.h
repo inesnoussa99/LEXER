@@ -4,18 +4,7 @@
 #include "etat.h"
 #include "lexer.h"
 
-/**
- * LALR(1) parser / evaluator for arithmetic expressions.
- *
- * Grammar (conflict-resolved):
- *   1) E' -> E
- *   2) E  -> E + E   (left-associative)
- *   3) E  -> E * E   (left-associative, higher priority than +)
- *   4) E  -> ( E )
- *   5) E  -> val
- *
- * The parser simultaneously evaluates the expression while parsing it.
- */
+
 class Parseur {
 public:
     explicit Parseur(Lexer* l);
